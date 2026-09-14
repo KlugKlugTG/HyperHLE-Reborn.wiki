@@ -1,21 +1,20 @@
 # Roadmap
 
-This reflects the fork's current focus; for landed work see the repo's `CHANGELOG.md` and commit history.
+Current focus areas, in rough priority order. This page is a living summary — the authoritative items live in the repo's issue tracker.
 
-## Current focus
+## Now
 
-* **Broader app compatibility** — implementing more iPhone OS framework APIs, driven by AppDB reports and `--dump=linking-info` dumps.
-* **GPU/GLES correctness** — shader translation fixes, texture format handling, EAGL/Core Animation composition (removing black screens).
-* **Android experience** — always-installable signed builds (auto-incrementing `versionCode`), in-app web views (`android_web_view.rs`), mobile-friendly input.
-* **Faster iteration** — AI-assisted development, CI builds on every push to `trunk`, IPA smoke-test workflow ([[Debugging]]).
+* **Broader app compatibility** — implement frequently-requested framework APIs (found via AppDB reports and `--dump=linking-info`).
+* **GLES/Core Animation rendering** — shader-translation and composition fixes (black screens, wrong blending).
+* **Android experience** — signed always-installable builds, in-app WebView polish.
 
-## Ideas / candidates
+## Later / ideas
 
-* Expanding GameKit / StoreKit stubs into functional implementations where feasible.
-* Performance work in the ARM interpreter (`cpu/`) and memory layer (`mem/`).
-* More automation around the run_ipa workflow for regression testing across app collections.
+* Performance: interpreter speedups, caching of guest→host bindings.
+* Better tooling around AppDB triage.
+* CI: keep artifact caching fast (Boost/Rust), expand `run_ipa.yml` smoke tests.
 
-## Ground rules
+## Non-goals
 
-* Clean-room policy: no code copied from upstream touchHLE's GerritHub; MPL 2.0 respected.
-* Fork discussion stays out of the official touchHLE Discord (see the repo README statement).
+* Emulating a full iOS kernel or firmware — HyperHLE is an HLE emulator by design.
+* Anything conflicting with the clean-room / MPL 2.0 policy in the README.
