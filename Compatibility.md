@@ -1,29 +1,25 @@
 # Compatibility
 
-HyperHLE is a **high-level emulator**: each app needs the iPhone OS APIs it uses to be implemented in Rust. Compatibility is therefore per-app and grows continuously.
+HyperHLE runs the original ARM machine code of early iPhone OS apps and re-implements the OS frameworks in Rust. Compatibility depends on how much of the frameworks an app touches is implemented.
 
-## What tends to work
+## Where to check / report
 
-* Early iPhone OS apps/games (2.x–4.x era) that stick to UIKit / Core Graphics / OpenGLES 1.1
-* Many GLES 2.0 games, thanks to the GLES→desktop-OpenGL translation layer
-* Apps using GameKit/StoreKit partially (stubbed unless the feature is implemented)
+* **AppDB** (https://appdb.touchhle.org) — the compatibility database bundled with this repo. Browse per-app status and submit your own reports ([[AppDB]]).
+* The upstream `CHANGELOG.md` lists "new working apps" per release as a guideline — not a guarantee, and not comprehensive.
 
-## Known-good & recently fixed apps
+## Typical compatibility levels
 
-The upstream changelog (mirrored in the repo's `CHANGELOG.md`) tracks newly working titles per release — e.g. Devil May Cry 4 Refrain, Eternal Legacy, Dungeon Hunter 2, N.O.V.A. 2, Star Battalion, Doom Resurrection and others. Treat those lists as guidelines, not guarantees.
+* **Works** — playable/usable start to finish.
+* **Partial** — launches, but has graphical, audio or input issues; crashes at a specific point.
+* **Broken** — crashes on launch or during loading.
 
-## Reporting results
+## If an app doesn't work
 
-The best channel is **AppDB** — the compatibility-report web app at https://appdb.touchhle.org, built into this repo (see [[AppDB]]):
+1. Run it with a dump: `touchHLE --dump=linking-info --dump-file=DUMP.txt app.app` (or `dev-scripts/log-unimplemented.sh app.app`) — see [[Debugging]].
+2. Look for `unimplemented` classes/selectors/functions in the output — those are usually the blockers.
+3. Check existing AppDB reports for the app; if none, add one with the dump attached.
 
-1. Search for the app; if it exists, add your report (works / partial / broken, device, notes).
-2. If it doesn't exist yet, submit a new entry.
-3. Attaching the output of `--dump=linking-info` (see [[Debugging]]) makes triage much faster — it shows exactly which APIs the app requested that aren't implemented.
+## Known limits
 
-Reports can also be filed as GitHub issues on the repository, but AppDB is preferred since it builds a public compatibility database.
-
-## Tips when an app misbehaves
-
-* Black screen → often Core Animation/EAGL composition; try a newer build, these get fixed regularly.
-* Missing UI text → font issue; check `touchHLE_fonts/` is shipped with the build.
-* Crash with unimplemented symbols → see [[Debugging]]; check if a newer build already implements them.
+* No iOS kernel/firmware emulation: apps requiring deep system services may never work under an HLE approach.
+* GLES is translated to desktop OpenGL; exotic rendering paths can produce artefacts (see [[Architecture]]).
